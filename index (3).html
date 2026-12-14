@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kalaghar – Handmade Indian Arts</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Poppins,system-ui,sans-serif;color:#3a1a14;min-height:100vh;background:#4a0d17 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100'%3E%3Cg fill='none' stroke='%23d4a24c' stroke-opacity='.3' stroke-width='1.4'%3E%3Cpath d='M22 8c14 0 22 12 16 26-4 9-12 13-16 22-3-8-14-12-14-26C8 18 14 8 22 8z'/%3E%3Ccircle cx='22' cy='26' r='5'/%3E%3Cpath d='M72 52c14 0 22 12 16 26-4 9-12 13-16 20-3-6-14-10-14-24 0-12 6-22 14-22z'/%3E%3Ccircle cx='72' cy='70' r='5'/%3E%3C/g%3E%3C/svg%3E") fixed}
+header{position:sticky;top:0;z-index:9;display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;justify-content:space-between;padding:10px 18px;background:rgba(58,8,18,.94);border-bottom:2px solid #d4a24c;backdrop-filter:blur(6px)}
+.logo{font:700 24px Cinzel,serif;color:#f1c56b;text-decoration:none;letter-spacing:1px}
+nav{display:flex;flex-wrap:wrap;gap:4px 16px}nav a{color:#ffe9c2;text-decoration:none;font-size:14px}nav a:hover{color:#f1c56b}nav .ad{border:1px solid #d4a24c;border-radius:20px;padding:0 10px}
+main{max-width:1100px;margin:auto;padding:16px}
+.hero{text-align:center;padding:38px 16px;color:#ffe9c2;border:1px solid #d4a24c;border-radius:16px;background:radial-gradient(circle at 50% 0,#8a1c2b,#4a0d17 75%);box-shadow:0 0 0 5px rgba(74,13,23,.8),0 0 0 6px #d4a24c}
+.hero h1{font:700 clamp(28px,6vw,48px) Cinzel,serif;margin:0 0 6px;color:#f1c56b}.hero p{margin:0}
+.offers{display:flex;gap:10px;overflow-x:auto;margin:14px 0;padding:8px;background:#f1c56b;border-radius:10px}.offers span{white-space:nowrap;font-size:13px}
+.bar{display:flex;flex-direction:column;gap:10px;margin:14px 0}
+input,select,textarea{width:100%;padding:11px 12px;border:1px solid #d9b98a;border-radius:10px;background:#fffaf0;font:inherit;color:#3a1a14}
+textarea{min-height:70px}
+.chip{border:1px solid #d4a24c;background:#fff5e1;color:#4a0d17;border-radius:20px;padding:6px 14px;margin:0 6px 6px 0;font:inherit;font-size:13px;cursor:pointer;text-transform:capitalize}.chip.on{background:#d4a24c}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:16px}
+.card{position:relative;background:#fff5e1;border-radius:14px;overflow:hidden;border:1px solid #d4a24c}
+.card img{width:100%;aspect-ratio:1;object-fit:cover;display:block}
+.ci{padding:10px 12px 14px}.ci h3{font-size:15px;margin:0 0 4px;color:#4a0d17}a{color:inherit}
+.pr{font-weight:600;margin-bottom:8px}.pr s{color:#907;font-weight:400;margin:0 6px;opacity:.7}.pr i{color:#2a7a3b;font-style:normal;font-size:13px}
+.hrt{position:absolute;top:8px;right:8px;width:34px;height:34px;border-radius:50%;border:0;background:rgba(255,245,225,.9);color:#bbb;font-size:18px;cursor:pointer}.hrt.on{color:#c4162a}
+.btn{display:inline-block;background:#8a1c2b;color:#ffe9c2;border:0;border-radius:10px;padding:10px 16px;font:500 14px Poppins,sans-serif;cursor:pointer;text-decoration:none}.btn:hover{background:#a8283a}
+.btn.alt{background:#fff5e1;color:#8a1c2b;border:1px solid #8a1c2b}.card .btn{width:100%}
+.box,.box2{background:#fff5e1;border:1px solid #d4a24c;border-radius:14px;padding:18px;margin:14px 0}.box{max-width:420px;margin:30px auto}
+.box input,.fm input,.fm textarea,.fm select{margin:6px 0}
+h2.t{color:#f1c56b;font-family:Cinzel,serif}
+.pd{display:grid;grid-template-columns:1fr;gap:18px;background:#fff5e1;border:1px solid #d4a24c;border-radius:14px;padding:16px}.pd img{width:100%;border-radius:12px}
+@media(min-width:760px){.pd{grid-template-columns:1fr 1fr}.bar{flex-direction:row;align-items:center}.bar input{max-width:280px}.cols{display:grid;grid-template-columns:1.4fr 1fr;gap:16px}}
+.row{display:flex;gap:12px;align-items:center;background:#fff5e1;border:1px solid #e6cfa3;border-radius:12px;padding:10px;margin:8px 0}.row img{width:62px;height:62px;border-radius:8px;object-fit:cover}.row>div{flex:1}
+.qt{display:flex;align-items:center;gap:8px;flex:0!important}.qt button,.x{border:1px solid #8a1c2b;background:#fff;color:#8a1c2b;border-radius:8px;padding:4px 10px;cursor:pointer}
+.cpn{display:flex;gap:8px}.pay{display:block;margin:6px 0}.pay input{width:auto}
+.ord{background:#fff5e1;border:1px solid #e6cfa3;border-radius:12px;padding:12px;margin:10px 0;font-size:14px;line-height:1.6}
+.tag{display:inline-block;padding:2px 10px;border-radius:12px;background:#f1c56b;font-size:12px}
+.rv{border-top:1px solid #e6cfa3;padding:8px 0;font-size:14px}.rv span{color:#d49a1c}.sm{font-size:13px;color:#6b4a3a}
+.tabs{margin:6px 0}
+.chat{display:flex;flex-direction:column;gap:10px}#cb{height:50vh;overflow-y:auto;padding:10px;background:#f6e6c6;border-radius:10px;display:flex;flex-direction:column;gap:8px}
+.chat form{display:flex;gap:8px}.b{max-width:78%;padding:8px 12px;border-radius:14px;font-size:14px}.b small{display:block;font-size:10px;opacity:.6}
+.me{align-self:flex-end;background:#8a1c2b;color:#ffe9c2}.th{align-self:flex-start;background:#fff}
+.ld{color:#ffe9c2;text-align:center;padding:20px}.box2 .ld{color:#6b4a3a}
+.mod{position:fixed;inset:0;z-index:20;background:rgba(40,5,12,.75);display:grid;place-items:center;padding:16px}.mod form{background:#fff5e1;border:2px solid #d4a24c;border-radius:14px;padding:20px;width:100%;max-width:340px}.mod input{margin:6px 0}
+#toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,80px);background:#2a7a3b;color:#fff;padding:10px 18px;border-radius:24px;opacity:0;transition:.3s;z-index:30;font-size:14px}#toast.on{transform:translate(-50%,0);opacity:1}
+footer{text-align:center;color:#e9cf9a;font-size:13px;padding:24px}
+</style></head><body>
+<header><a class="logo" href="#/">🪷 Kalaghar</a>
+<nav><a href="#/">Shop</a><a href="#/orders">My Orders</a><a href="#/chat">Chat</a><a href="#/wish">♥ <b id="wc"></b></a><a href="#/cart">🛒 <b id="cc"></b></a><a class="ad" href="#/admin">Admin</a></nav></header>
+<main id="app"></main>
+<footer>Kalaghar · Handmade in India · Secure checkout</footer>
+<div id="toast"></div>
+<script>
+/* ===== SETTINGS (edit these two lines) =====
+   DB_URL: your Firebase Realtime Database URL, e.g. https://kalaghar-default-rtdb.firebaseio.com
+           Leave empty to test on one device only (data stays in this browser).
+   RAZORPAY_KEY: your Razorpay Key ID (starts with rzp_test_ or rzp_live_). Empty = demo payment. */
+const CONFIG={DB_URL:'',RAZORPAY_KEY:''};
+
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const arr=v=>Array.isArray(v)?v.filter(Boolean):v?Object.values(v):[];
+const inr=n=>'₹'+Number(n).toLocaleString('en-IN');
+const ls=(k,d)=>{try{return JSON.parse(localStorage.getItem('kg_'+k))??d}catch{return d}};
+const lsset=(k,v)=>localStorage.setItem('kg_'+k,JSON.stringify(v));
+let U=ls('user',null),cart=ls('cart',[]),wish=ls('wish',[]),cp=null,poll=0,P=[],CAT='All',ADM=sessionStorage.getItem('kg_adm')==='1';
+const V={},AD={};
+
+/* ---- data layer: Firebase (shared) or browser storage (demo) ---- */
+async function dget(p){
+  if(CONFIG.DB_URL){try{return await (await fetch(CONFIG.DB_URL.replace(/\/$/,'')+'/'+p+'.json')).json()}catch{return null}}
+  let o=ls('db',{});for(const k of p.split('/'))o=o==null?null:o[k];return o===undefined?null:o}
+async function dset(p,v){
+  if(CONFIG.DB_URL){await fetch(CONFIG.DB_URL.replace(/\/$/,'')+'/'+p+'.json',{method:'PUT',body:JSON.stringify(v)});return}
+  const r=ls('db',{});let o=r;const ks=p.split('/');ks.slice(0,-1).forEach(k=>o=o[k]=o[k]||{});o[ks.pop()]=v;lsset('db',r)}
+async function add(p,x){const a=arr(await dget(p));a.push(x);await dset(p,a)}
+
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');setTimeout(()=>t.classList.remove('on'),2200)}
+const ph=(e,a,b)=>'data:image/svg+xml,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient></defs><rect width="400" height="400" fill="url(#g)"/><text x="200" y="250" font-size="150" text-anchor="middle">${e}</text></svg>`);
+async function seed(){
+  if(await dget('seeded'))return;
+  await dset('products',[
+    {id:'p1',name:'Madhubani Hand-Painted Canvas',price:1499,mrp:1999,cat:'paintings',desc:'Traditional Madhubani art painted by hand with natural pigments on cotton canvas.',img:ph('🎨','#e8a33d','#b5361e')},
+    {id:'p2',name:'Block-Print Cotton Dupatta',price:799,mrp:1099,cat:'textiles',desc:'Soft cotton dupatta, block-printed in Jaipur with vegetable dyes.',img:ph('🧣','#2d4a8a','#8a1c2b')},
+    {id:'p3',name:'Terracotta Diya Set (12)',price:349,mrp:499,cat:'decor',desc:'Twelve hand-moulded clay diyas, sun-baked and ready for festival nights.',img:ph('🪔','#c4602a','#f1c56b')},
+    {id:'p4',name:'Brass Peacock Jhumka',price:649,mrp:899,cat:'jewellery',desc:'Lightweight brass earrings with a hand-etched peacock motif.',img:ph('🦚','#1d6b5a','#d4a24c')},
+    {id:'p5',name:'Hand-Carved Wooden Elephant',price:1199,mrp:1499,cat:'decor',desc:'Sheesham wood elephant carved by artisans in Saharanpur.',img:ph('🐘','#7a4a22','#d9a45c')},
+    {id:'p6',name:'Blue Pottery Vase',price:899,mrp:1299,cat:'decor',desc:'Jaipur blue pottery vase with a hand-painted floral pattern.',img:ph('🏺','#1f4fa0','#8fb6e8')}]);
+  await dset('coupons',[{code:'WELCOME10',pct:10},{code:'FESTIVE20',pct:20}]);
+  await dset('seeded',1)}
+
+/* ---- header, cart, wishlist ---- */
+function hdr(){$('#cc').textContent=cart.reduce((a,c)=>a+c.q,0)||'';$('#wc').textContent=wish.length||''}
+function save(){lsset('cart',cart);lsset('wish',wish);hdr()}
+function ac(id){const c=cart.find(x=>x.id==id);c?c.q++:cart.push({id,q:1});save();toast('Added to cart 🛒')}
+function tw(id,b){wish=wish.includes(id)?wish.filter(x=>x!=id):[...wish,id];b?.classList.toggle('on');save()}
+async function qty(id,d){const c=cart.find(x=>x.id==id);c.q+=d;if(c.q<1)cart=cart.filter(x=>x!=c);save();V.cart()}
+function ask(){return new Promise(r=>{const d=document.createElement('div');d.className='mod';d.innerHTML='<form><h3>Welcome 🙏</h3><input name="n" placeholder="Your name" required><input name="m" placeholder="Mobile number" required pattern="[0-9+ ]{8,15}"><button class="btn">Continue</button></form>';document.body.append(d);
+  d.querySelector('form').onsubmit=e=>{e.preventDefault();const f=e.target;U={id:f.m.value.replace(/\D/g,''),name:f.n.value.trim(),phone:f.m.value};lsset('user',U);d.remove();r(U)};
+  d.onclick=e=>{if(e.target==d){d.remove();r(null)}}})}
+const need=async()=>U||await ask();
+const off=p=>p.mrp>p.price?Math.round(100-p.price*100/p.mrp):0;
+const price=p=>`<div class="pr">${inr(p.price)} ${off(p)?`<s>${inr(p.mrp)}</s><i>${off(p)}% off</i>`:''}</div>`;
+const card=p=>`<div class="card"><a href="#/p/${p.id}"><img src="${p.img}" alt="${esc(p.name)}"></a><button class="hrt${wish.includes(p.id)?' on':''}" onclick="tw('${p.id}',this)" aria-label="Wishlist">♥</button><div class="ci"><a href="#/p/${p.id}"><h3>${esc(p.name)}</h3></a>${price(p)}<button class="btn" onclick="ac('${p.id}')">Add to cart</button></div></div>`;
+
+/* ---- shop ---- */
+V.home=async()=>{
+  P=arr(await dget('products'));const cs=arr(await dget('coupons'));CAT='All';
+  const cats=['All',...new Set(P.map(p=>p.cat))];
+  $('#app').innerHTML=`<section class="hero"><h1>Handmade with soul</h1><p>Authentic Indian arts, crafted by hand and delivered to your door.</p></section>
+  ${cs.length?`<div class="offers">🎁 ${cs.map(c=>`<span>Use <b>${esc(c.code)}</b> for ${c.pct}% off</span>`).join('')}</div>`:''}
+  <div class="bar"><input id="q" placeholder="Search products" oninput="draw()"><div>${cats.map(c=>`<button class="chip${c=='All'?' on':''}" data-c="${esc(c)}" onclick="setCat(this)">${esc(c)}</button>`).join('')}</div></div><div id="grid" class="grid"></div>`;draw()};
+function setCat(b){CAT=b.dataset.c;document.querySelectorAll('.chip').forEach(x=>x.classList.toggle('on',x==b));draw()}
+function draw(){const q=($('#q')?.value||'').toLowerCase();$('#grid').innerHTML=P.filter(p=>(CAT=='All'||p.cat==CAT)&&p.name.toLowerCase().includes(q)).map(card).join('')||'<p class="ld">No products found.</p>'}
+V.wish=async()=>{P=arr(await dget('products'));const l=P.filter(p=>wish.includes(p.id));$('#app').innerHTML='<h2 class="t">Your Wishlist</h2>'+(l.length?`<div class="grid">${l.map(card).join('')}</div>`:'<p class="ld">Tap ♥ on any product to save it here.</p>')};
+V.p=async id=>{
+  const p=arr(await dget('products')).find(x=>x.id==id);if(!p){location.hash='#/';return}
+  const R=arr(await dget('reviews/'+id)).reverse(),av=R.length?(R.reduce((a,r)=>a+r.r,0)/R.length).toFixed(1):0;
+  $('#app').innerHTML=`<div class="pd"><img src="${p.img}" alt="${esc(p.name)}"><div><h2>${esc(p.name)}</h2>${price(p)}<p>${av?'★ '+av+' ('+R.length+' reviews)':'No reviews yet'}</p><p>${esc(p.desc)}</p><p class="sm">Handmade · Free shipping over ₹999 · Secure payment</p>
+  <button class="btn" onclick="ac('${p.id}')">Add to cart</button> <button class="btn alt" onclick="ac('${p.id}');location.hash='#/cart'">Buy now</button> <button class="btn alt" onclick="location.hash='#/chat/${p.id}'">Chat with seller</button></div></div>
+  <div class="box2"><h3>Reviews</h3><form class="fm" onsubmit="return rv(event,'${p.id}')"><select name="r"><option value="5">★★★★★ Excellent</option><option value="4">★★★★ Good</option><option value="3">★★★ Okay</option><option value="2">★★ Poor</option><option value="1">★ Bad</option></select><input name="c" placeholder="Share your experience" required><button class="btn">Post review</button></form>
+  ${R.map(r=>`<div class="rv"><b>${esc(r.u)}</b> <span>${'★'.repeat(r.r)}</span><br>${esc(r.c)}</div>`).join('')}</div>`};
+async function rv(e,id){e.preventDefault();if(!await need())return false;const f=e.target;await add('reviews/'+id,{u:U.name,r:+f.r.value,c:f.c.value.trim(),ts:Date.now()});route();return false}
+
+/* ---- cart & checkout ---- */
+async function calc(){P=arr(await dget('products'));const L=cart.map(c=>({...c,p:P.find(p=>p.id==c.id)})).filter(c=>c.p);const sub=L.reduce((a,c)=>a+c.p.price*c.q,0),disc=cp?Math.round(sub*cp.pct/100):0,ship=!sub||sub-disc>=999?0:60;return{L,sub,disc,ship,total:sub-disc+ship}}
+V.cart=async()=>{
+  const k=await calc();
+  if(!k.L.length){$('#app').innerHTML='<div class="box"><h2>Your cart is empty</h2><a class="btn" href="#/">Start shopping</a></div>';return}
+  $('#app').innerHTML=`<h2 class="t">Your Cart</h2><div class="cols"><div>${k.L.map(c=>`<div class="row"><img src="${c.p.img}" alt=""><div><b>${esc(c.p.name)}</b><br>${inr(c.p.price)}</div><div class="qt"><button onclick="qty('${c.id}',-1)">−</button>${c.q}<button onclick="qty('${c.id}',1)">+</button></div></div>`).join('')}</div>
+  <form class="box2 fm" onsubmit="return place(event)"><div class="cpn"><input id="cpi" placeholder="Coupon code" value="${cp?esc(cp.code):''}"><button type="button" class="btn alt" onclick="applyCp()">Apply</button></div>
+  <p>Subtotal: <b>${inr(k.sub)}</b></p>${k.disc?`<p>Discount (${esc(cp.code)}): <b>−${inr(k.disc)}</b></p>`:''}<p>Shipping: <b>${k.ship?inr(k.ship):'Free'}</b></p><h3>Total ${inr(k.total)}</h3>
+  <input name="n" placeholder="Full name" value="${esc(U?.name||'')}" required><input name="m" placeholder="Mobile number" value="${esc(U?.phone||'')}" required><textarea name="a" placeholder="Delivery address" required></textarea>
+  <label class="pay"><input type="radio" name="pay" value="online" checked> UPI / Cards / Netbanking</label><label class="pay"><input type="radio" name="pay" value="cod"> Cash on delivery</label><button class="btn">Place order</button></form></div>`};
+async function applyCp(){const code=$('#cpi').value.trim().toUpperCase(),c=arr(await dget('coupons')).find(x=>x.code.toUpperCase()==code);if(!c)return toast('Invalid coupon code');cp=c;toast(c.pct+'% off applied 🎉');V.cart()}
+async function place(e){
+  e.preventDefault();const f=e.target,k=await calc();
+  U={id:f.m.value.replace(/\D/g,''),name:f.n.value.trim(),phone:f.m.value};lsset('user',U);
+  const o={id:'KG'+Date.now().toString().slice(-7),uid:U.id,name:U.name,phone:U.phone,addr:f.a.value.trim(),items:k.L.map(c=>({n:c.p.name,q:c.q,pr:c.p.price})),total:k.total,coupon:cp?.code||'',pay:f.pay.value,status:'Placed',ts:Date.now()};
+  if(o.pay=='cod')return done(o);
+  if(!CONFIG.RAZORPAY_KEY){if(confirm('Demo mode: no Razorpay key is set yet.\nSimulate a successful payment?'))done(o);return false}
+  await new Promise(r=>{const s=document.createElement('script');s.src='https://checkout.razorpay.com/v1/checkout.js';s.onload=r;document.head.append(s)});
+  new Razorpay({key:CONFIG.RAZORPAY_KEY,amount:k.total*100,currency:'INR',name:'Kalaghar',description:'Order '+o.id,prefill:{name:U.name,contact:U.phone},theme:{color:'#8a1c2b'},handler:r=>{o.payId=r.razorpay_payment_id;done(o)}}).open();return false}
+async function done(o){if(o.pay!='cod')o.status='Paid';await add('orders',o);cart=[];cp=null;save();toast('Order placed 🎉');location.hash='#/orders';return false}
+V.orders=async()=>{
+  if(!await need()){location.hash='#/';return}
+  const O=arr(await dget('orders')).filter(o=>o.uid==U.id).reverse();
+  $('#app').innerHTML='<h2 class="t">My Orders</h2>'+(O.map(o=>`<div class="ord"><b>#${o.id}</b> <span class="tag">${o.status}</span><br>${o.items.map(i=>esc(i.n)+' × '+i.q).join(', ')}<br>Total <b>${inr(o.total)}</b> · ${o.pay=='cod'?'Cash on delivery':'Paid online'}${o.coupon?' · Coupon '+esc(o.coupon):''}<br><small>${new Date(o.ts).toLocaleDateString('en-IN')}</small></div>`).join('')||'<p class="ld">No orders yet. Your orders will show up here.</p>')};
+
+/* ---- chat (customer ↔ seller) ---- */
+function chatUI(el,uid,side,pre=''){
+  el.innerHTML=`<div class="chat"><div id="cb"></div><form onsubmit="return snd(event,'${uid}','${side}')"><input id="msg" placeholder="Type a message" value="${esc(pre)}" autocomplete="off"><button class="btn">Send</button></form></div>`;
+  const load=async()=>{const b=$('#cb');if(!b)return clearInterval(poll);const c=await dget('chats/'+uid),m=arr(c?.msgs);
+    if(b.dataset.n!=m.length){b.innerHTML=m.map(x=>`<div class="b ${x.f==side?'me':'th'}">${esc(x.t)}<small>${new Date(x.ts).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})}</small></div>`).join('')||'<p class="ld">Say hello. The seller will reply here.</p>';b.dataset.n=m.length;b.scrollTop=b.scrollHeight}};
+  load();clearInterval(poll);poll=setInterval(load,3000);window.reload=load}
+async function snd(e,uid,side){e.preventDefault();const i=$('#msg'),t=i.value.trim();if(!t)return false;i.value='';
+  const c=(await dget('chats/'+uid))||{name:U?.name||'Customer',msgs:[]};c.msgs=arr(c.msgs);c.msgs.push({f:side,t,ts:Date.now()});if(side=='c')c.name=U.name;
+  await dset('chats/'+uid,c);window.reload();return false}
+V.chat=async pid=>{
+  if(!await need()){location.hash='#/';return}
+  let pre='';if(pid){const p=arr(await dget('products')).find(x=>x.id==pid);if(p)pre='Hi, I have a question about "'+p.name+'"'}
+  $('#app').innerHTML='<h2 class="t">Chat with the seller</h2><div id="cw" class="box2"></div>';chatUI($('#cw'),U.id,'c',pre)};
+
+/* ---- admin portal (password set by you, first visit) ---- */
+async function sha(s){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('kg:'+s));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
+V.admin=async()=>{
+  if(ADM)return adm('products');
+  const h=await dget('admin/hash');
+  $('#app').innerHTML=`<form class="box" onsubmit="return alogin(event,${!h})"><h2>${h?'Admin login':'Set your admin password'}</h2>${h?'':'<p class="sm">First time here: choose a password only you know. You will use it to open this portal.</p>'}<input id="pw" type="password" placeholder="Password" minlength="6" required>${h?'':'<input id="pw2" type="password" placeholder="Confirm password" required>'}<button class="btn">${h?'Log in':'Save password'}</button></form>`};
+async function alogin(e,first){e.preventDefault();const p=$('#pw').value;
+  if(first){if(p!=$('#pw2').value)return toast('Passwords do not match'),false;await dset('admin/hash',await sha(p))}
+  else if(await sha(p)!=await dget('admin/hash'))return toast('Wrong password'),false;
+  sessionStorage.setItem('kg_adm','1');ADM=true;adm('products');return false}
+function alogout(){sessionStorage.removeItem('kg_adm');ADM=false;location.hash='#/'}
+async function adm(t){clearInterval(poll);
+  $('#app').innerHTML=`<div class="tabs">${['products','orders','chats','offers','reviews'].map(x=>`<button class="chip${x==t?' on':''}" onclick="adm('${x}')">${x}</button>`).join('')}<button class="chip" onclick="alogout()">Log out</button></div><div id="adm" class="box2"></div>`;await AD[t]()}
+AD.products=async()=>{P=arr(await dget('products'));
+  $('#adm').innerHTML=`<form class="fm" onsubmit="return addP(event)"><h3>Add a product</h3><input name="n" placeholder="Product name" required><input name="pr" type="number" placeholder="Selling price ₹" required><input name="mrp" type="number" placeholder="MRP ₹ (optional)"><input name="cat" placeholder="Category, e.g. paintings" required><textarea name="d" placeholder="Description"></textarea><input name="im" type="file" accept="image/*" required><button class="btn">Upload product</button></form>
+  ${P.map(p=>`<div class="row"><img src="${p.img}" alt=""><div><b>${esc(p.name)}</b><br>${inr(p.price)} · ${esc(p.cat)}</div><button class="x" onclick="delP('${p.id}')">Delete</button></div>`).join('')}`};
+function img(f){return new Promise(r=>{const i=new Image();i.onload=()=>{const s=Math.min(1,600/Math.max(i.width,i.height)),c=document.createElement('canvas');c.width=i.width*s;c.height=i.height*s;c.getContext('2d').drawImage(i,0,0,c.width,c.height);r(c.toDataURL('image/jpeg',.75))};i.src=URL.createObjectURL(f)})}
+async function addP(e){e.preventDefault();const f=e.target;await add('products',{id:'p'+Date.now(),name:f.n.value.trim(),price:+f.pr.value,mrp:+f.mrp.value||+f.pr.value,cat:f.cat.value.trim().toLowerCase(),desc:f.d.value.trim(),img:await img(f.im.files[0])});toast('Product uploaded');adm('products');return false}
+async function delP(id){if(!confirm('Delete this product?'))return;await dset('products',arr(await dget('products')).filter(p=>p.id!=id));adm('products')}
+AD.orders=async()=>{const O=arr(await dget('orders')).reverse();
+  $('#adm').innerHTML=O.map(o=>`<div class="ord"><b>#${o.id}</b> · ${inr(o.total)} · ${o.pay=='cod'?'COD':'Online'}${o.payId?' ('+esc(o.payId)+')':''}<br>${esc(o.name)} · ${esc(o.phone)}<br><small>${esc(o.addr)}</small><br>${o.items.map(i=>esc(i.n)+' × '+i.q).join(', ')}<br><select onchange="setSt('${o.id}',this.value)">${['Placed','Paid','Shipped','Delivered','Cancelled'].map(s=>`<option${s==o.status?' selected':''}>${s}</option>`).join('')}</select></div>`).join('')||'<p class="ld">No orders yet.</p>'};
+async function setSt(id,s){const O=arr(await dget('orders'));O.forEach(o=>{if(o.id==id)o.status=s});await dset('orders',O);toast('Status updated')}
+AD.chats=async()=>{const C=await dget('chats')||{},ks=Object.keys(C);
+  $('#adm').innerHTML=ks.map(k=>`<div class="row" style="cursor:pointer" onclick="openC('${k}')"><div><b>${esc(C[k].name)}</b> <small>+${esc(k)}</small><br><small>${esc(arr(C[k].msgs).slice(-1)[0]?.t||'')}</small></div></div>`).join('')||'<p class="ld">No customer chats yet.</p>'};
+async function openC(k){const C=await dget('chats/'+k);$('#adm').innerHTML=`<button class="chip" onclick="adm('chats')">← All chats</button><h3>${esc(C.name)} · +${esc(k)}</h3><div id="ac"></div>`;chatUI($('#ac'),k,'a')}
+AD.offers=async()=>{const C=arr(await dget('coupons'));
+  $('#adm').innerHTML=`<form class="fm" onsubmit="return addC(event)"><h3>New offer</h3><input name="c" placeholder="Code, e.g. DIWALI15" required><input name="p" type="number" min="1" max="90" placeholder="Discount %" required><button class="btn">Add offer</button></form>${C.map(c=>`<div class="row"><div><b>${esc(c.code)}</b> · ${c.pct}% off</div><button class="x" onclick="delC('${esc(c.code)}')">Delete</button></div>`).join('')}`};
+async function addC(e){e.preventDefault();const f=e.target;await add('coupons',{code:f.c.value.trim().toUpperCase(),pct:+f.p.value});adm('offers');return false}
+async function delC(c){await dset('coupons',arr(await dget('coupons')).filter(x=>x.code!=c));adm('offers')}
+AD.reviews=async()=>{const R=await dget('reviews')||{},l=Object.entries(R).flatMap(([id,a])=>arr(a).map(r=>({...r,id})));
+  $('#adm').innerHTML=l.map(r=>`<div class="row"><div><b>${esc(r.u)}</b> ${'★'.repeat(r.r)}<br>${esc(r.c)}</div><button class="x" onclick="delR('${esc(r.id)}',${r.ts})">Delete</button></div>`).join('')||'<p class="ld">No reviews yet.</p>'};
+async function delR(id,ts){await dset('reviews/'+id,arr(await dget('reviews/'+id)).filter(r=>r.ts!=ts));adm('reviews')}
+
+/* ---- router ---- */
+async function route(){
+  clearInterval(poll);const[v,a]=location.hash.slice(2).split('/');
+  $('#app').innerHTML='<p class="ld">Loading…</p>';await(V[v]||V.home)(a);scrollTo(0,0);hdr()}
+addEventListener('hashchange',route);
+seed().then(route);
+</script>
+</body></html>
